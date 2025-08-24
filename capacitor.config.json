@@ -1,0 +1,9 @@
+{
+  "appId": "com.videodownloader.app",
+  "appName": "تنزيل فيدوهات",
+  "webDir": "public",
+  "server": {
+    "url": "http://192.168.0.175:3000",
+    "cleartext": true
+  }
+}

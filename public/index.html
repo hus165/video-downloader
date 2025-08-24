@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>محمل الفيديو</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .icon {
+      font-size: 60px;
+      margin-bottom: 15px;
+      color: white;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-size: 28px;
+      color: white;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    p.subtitle {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      direction: rtl;
+      outline: none;
+      background-color: rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .mode-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .mode-btn:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .mode-btn.active {
+      background-color: rgba(255, 255, 255, 0.9);
+      color: #6a11cb;
+      font-weight: bold;
+      border-color: #6a11cb;
+    }
+
+    button.download-btn {
+      background: linear-gradient(to right, #ff6b6b, #ee5a24);
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+      margin-top: 10px;
+    }
+
+    button.download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
+    }
+
+    button.download-btn:active {
+      transform: translateY(0);
+    }
+
+    .message-area {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      display: none; /* Hidden by default */
+    }
+
+    .message-area.success {
+      background-color: rgba(46, 204, 113, 0.2);
+      color: #2ecc71;
+      display: block;
+    }
+
+    .message-area.error {
+      background-color: rgba(231, 76, 60, 0.2);
+      color: #e74c3c;
+      display: block;
+    }
+
+    button.download-btn:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 25px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .mode-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🎬</div>
+    <h1>محمل الفيديو</h1>
+    <p class="subtitle">بسيط وسريع وآمن</p>
+
+    <div class="input-group">
+      <input type="text" id="videoUrl" placeholder="ضع رابط الفيديو هنا..." />
+    </div>
+
+    <div class="mode-buttons">
+      <button id="audioBtn" class="mode-btn active">صوت فقط 🎵</button>
+      <button id="videoBtn" class="mode-btn">فيديو كامل 🎥</button>
+    </div>
+
+    <button id="downloadBtn" class="download-btn">تحميل الآن</button>
+
+    <div id="message" class="message-area"></div>
+  </div>
+
+  <script>
+    const audioBtn = document.getElementById('audioBtn');
+    const videoBtn = document.getElementById('videoBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const videoUrlInput = document.getElementById('videoUrl');
+    const messageDiv = document.getElementById('message');
+
+    let isAudioMode = true;
+
+    audioBtn.addEventListener('click', () => {
+      isAudioMode = true;
+      audioBtn.classList.add('active');
+      videoBtn.classList.remove('active');
+    });
+
+    videoBtn.addEventListener('click', () => {
+      isAudioMode = false;
+      videoBtn.classList.add('active');
+      audioBtn.classList.remove('active');
+    });
+
+    const showMessage = (text, isError = false) => {
+      messageDiv.textContent = text;
+      messageDiv.className = 'message-area'; // Reset classes
+      if (isError) {
+        messageDiv.classList.add('error');
+      } else {
+        messageDiv.classList.add('success');
+      }
+    };
+
+    downloadBtn.addEventListener('click', async () => {
+      const url = videoUrlInput.value.trim();
+      
+      if (!url) {
+        showMessage('يرجى إدخال رابط الفيديو', true);
+        return;
+      }
+
+      // Disable button and show loading state
+      downloadBtn.disabled = true;
+      downloadBtn.textContent = 'جاري التحميل...';
+      messageDiv.textContent = '';
+      messageDiv.className = 'message-area';
+
+      try {
+        const response = await fetch('/api/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, type: isAudioMode ? 'audio' : 'video' })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showMessage('اكتمل التحميل! بدء تنزيل الملف...');
+          const a = document.createElement('a');
+          a.href = data.downloadUrl;
+          a.download = data.filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } else {
+          showMessage(`خطأ: ${data.message}`, true);
+        }
+      } catch (error) {
+        showMessage('خطأ في الاتصال بالخادم. تأكد من تشغيل الخادم.', true);
+      } finally {
+        // Re-enable button
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = 'تحميل الآن';
+      }
+    });
+
+    videoUrlInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        downloadBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

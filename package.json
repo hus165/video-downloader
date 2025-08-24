@@ -1,0 +1,25 @@
+{
+  "name": "video-downloader",
+  "version": "1.0.0",
+  "description": "تطبيق تحميل فيديو وصوت بالعربية",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo 'No build step needed'"
+  },
+  "engines": {
+    "node": "18.x"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@distube/ytdl-core": "^4.16.12",
+    "express": "^4.18.2",
+    "ytdl-core": "^4.11.5"
+  },
+  "author": "You",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  }
+}
